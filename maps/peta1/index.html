@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="initial-scale=1,user-scalable=no,maximum-scale=1,width=device-width">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <link rel="stylesheet" href="css/leaflet.css">
+    <link rel="stylesheet" href="css/qgis2web.css">
+    <style>
+        html,
+        body,
+        #map {
+            width: 100%;
+            height: 100%;
+            padding: 0;
+            margin: 0;
+        }
+    </style>
+    <title>Balinomics · PETA1</title>
+
+    <style>
+        html,
+        body,
+        #map {
+            background: #f4f7f3;
+        }
+
+        .leaflet-popup-content-wrapper {
+            border-radius: 14px;
+            box-shadow: 0 10px 30px rgba(16, 45, 32, .16);
+        }
+
+        .leaflet-popup-content {
+            margin: 14px 16px;
+            font-family: Inter, Arial, sans-serif;
+        }
+
+        .bio-popup {
+            min-width: 190px;
+            color: #183b2b;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .bio-popup strong {
+            display: block;
+            font-size: 15px;
+            margin-bottom: 3px;
+        }
+
+        .bio-popup-sub {
+            color: #738579;
+            font-size: 11px;
+            margin-bottom: 7px;
+        }
+
+        .bio-popup-line {
+            display: flex;
+            justify-content: space-between;
+            gap: 14px;
+            border-top: 1px solid #e8eee9;
+            padding: 5px 0;
+        }
+
+        .bio-popup-line span {
+            color: #607368;
+        }
+
+        .bio-popup-value {
+            font-weight: 800;
+            font-size: 20px;
+            color: #1b6546;
+            margin: 4px 0;
+        }
+    </style>
+
+</head>
+
+<body>
+    <div id="map">
+    </div>
+    <script src="../../js/data.js"></script>
+    <script src="js/qgis2web_expressions.js"></script>
+    <script src="js/leaflet.js"></script>
+    <script src="js/leaflet-svg-shape-markers.min.js"></script>
+    <script src="js/leaflet.rotatedMarker.js"></script>
+    <script src="js/leaflet-hash.js"></script>
+    <script src="js/Autolinker.min.js"></script>
+    <script src="js/rbush.min.js"></script>
+    <script src="js/labelgun.min.js"></script>
+    <script src="js/labels.js"></script>
+    <script src="data/Peta1AkomodasiHotel_1.js"></script>
+    <script src="data/RESTO_2.js"></script>
+    <script src="data/HOTEL_NONBINTANG_3.js"></script>
+    <script src="data/HOTEL_BINTANG_4.js"></script>
+    <script>
+        var highlightLayer;
+        function highlightFeature(e) {
+            highlightLayer = e.target;
+
+            if (e.target.feature.geometry.type === 'LineString') {
+                highlightLayer.setStyle({
+                    color: '#ffff00',
+                });
+            } else {
+                highlightLayer.setStyle({
+                    fillColor: '#ffff00',
+                    fillOpacity: 1
+                });
+            }
+        }
+        var map = L.map('map', {
+            zoomControl: true, maxZoom: 28, minZoom: 1
+        })
+        var hash = new L.Hash(map);
+        map.attributionControl.addAttribution('<a href="https://github.com/tomchadwin/qgis2web" target="_blank">qgis2web</a>');
+        var bounds_group = new L.featureGroup([]);
+        function setBounds() {
+            if (bounds_group.getLayers().length) {
+                fitBaliView();
+            }
+        }
+        var overlay_GoogleRoad_0 = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+            opacity: 1.0,
+            attribution: 'Tiles &copy; <a href="https://www.esri.com/">Esri</a> and its data contributors'
+        });
+        overlay_GoogleRoad_0.addTo(map);
+        map.addLayer(overlay_GoogleRoad_0);
+        function pop_Peta1AkomodasiHotel_1(feature, layer) {
+            var regionName = feature.properties['WADMKK'] || feature.properties['NAMOBJ'] || 'Wilayah';
+            var normalizeRegionName = function (value) {
+                return String(value).toLowerCase().replace(/^(kabupaten|kab\.?|kota)\s*/, '').replace(/[^a-z0-9]/g, '');
+            };
+            var row = (window.BALINOMICS_DATA || []).find(function (d) {
+                return normalizeRegionName(d.name) === normalizeRegionName(regionName);
+            });
+            if (!row) return;
+            var content = '<div class="bio-popup"><strong>' + regionName + '</strong>' +
+                '<div class="bio-popup-sub">Fasilitas pariwisata · 2025</div>' +
+                '<div class="bio-popup-line"><span>Hotel bintang</span><b>' + row.star.toLocaleString('id-ID') + '</b></div>' +
+                '<div class="bio-popup-line"><span>Hotel nonbintang</span><b>' + row.nonstar.toLocaleString('id-ID') + '</b></div>' +
+                '<div class="bio-popup-line"><span>Total akomodasi</span><b>' + row.accommodation.toLocaleString('id-ID') + '</b></div>' +
+                '<div class="bio-popup-line"><span>Restoran & rumah makan</span><b>' + (row.restaurants === null ? '—' : row.restaurants.toLocaleString('id-ID')) + '</b></div></div>';
+            layer.bindPopup(content, { maxWidth: 280 });
+        }
+        function style_Peta1AkomodasiHotel_1_0(feature) {
+            if (feature.properties['Pangsa_Ako'] >= 0.000000 && feature.properties['Pangsa_Ako'] <= 263.000000) {
+                return {
+                    pane: 'pane_Peta1AkomodasiHotel_1',
+                    opacity: 1,
+                    color: 'rgba(0,0,0,1.0)',
+                    dashArray: '',
+                    lineCap: 'butt',
+                    lineJoin: 'miter',
+                    weight: 1.0,
+                    fill: true,
+                    fillOpacity: 1,
+                    fillColor: 'rgba(241,238,246,1.0)',
+                }
+            }
+            if (feature.properties['Pangsa_Ako'] >= 263.000000 && feature.properties['Pangsa_Ako'] <= 579.000000) {
+                return {
+                    pane: 'pane_Peta1AkomodasiHotel_1',
+                    opacity: 1,
+                    color: 'rgba(0,0,0,1.0)',
+                    dashArray: '',
+                    lineCap: 'butt',
+                    lineJoin: 'miter',
+                    weight: 1.0,
+                    fill: true,
+                    fillOpacity: 1,
+                    fillColor: 'rgba(218,154,203,1.0)',
+                }
+            }
+            if (feature.properties['Pangsa_Ako'] >= 579.000000 && feature.properties['Pangsa_Ako'] <= 1447.000000) {
+                return {
+                    pane: 'pane_Peta1AkomodasiHotel_1',
+                    opacity: 1,
+                    color: 'rgba(0,0,0,1.0)',
+                    dashArray: '',
+                    lineCap: 'butt',
+                    lineJoin: 'miter',
+                    weight: 1.0,
+                    fill: true,
+                    fillOpacity: 1,
+                    fillColor: 'rgba(222,52,138,1.0)',
+                }
+            }
+            if (feature.properties['Pangsa_Ako'] >= 1447.000000 && feature.properties['Pangsa_Ako'] <= 6559.000000) {
+                return {
+                    pane: 'pane_Peta1AkomodasiHotel_1',
+                    opacity: 1,
+                    color: 'rgba(0,0,0,1.0)',
+                    dashArray: '',
+                    lineCap: 'butt',
+                    lineJoin: 'miter',
+                    weight: 1.0,
+                    fill: true,
+                    fillOpacity: 1,
+                    fillColor: 'rgba(152,0,67,1.0)',
+                }
+            }
+        }
+        map.createPane('pane_Peta1AkomodasiHotel_1');
+        map.getPane('pane_Peta1AkomodasiHotel_1').style.zIndex = 401;
+        map.getPane('pane_Peta1AkomodasiHotel_1').style['mix-blend-mode'] = 'normal';
+        var layer_Peta1AkomodasiHotel_1 = new L.geoJson(json_Peta1AkomodasiHotel_1, {
+            attribution: '<a href=""></a>',
+            pane: 'pane_Peta1AkomodasiHotel_1',
+            onEachFeature: pop_Peta1AkomodasiHotel_1,
+            style: style_Peta1AkomodasiHotel_1_0,
+        });
+        function fitBaliView() {
+            var baliBounds = layer_Peta1AkomodasiHotel_1.getBounds();
+            if (!baliBounds.isValid()) return false;
+            map.invalidateSize({ pan: false });
+            map.fitBounds(baliBounds, { padding: [28, 28] });
+            return true;
+        }
+        window.fitBaliView = fitBaliView;
+        var balinomicsMapKey = 'peta1';
+        window.addEventListener('message', function (event) {
+            if (event.source !== window.parent || !event.data || event.data.mapKey !== balinomicsMapKey) return;
+            if (event.data.type === 'balinomics-map-ping') {
+                window.parent.postMessage({ type: 'balinomics-map-ready', mapKey: balinomicsMapKey }, '*');
+            } else if (event.data.type === 'balinomics-fit-bali') {
+                window.parent.postMessage({
+                    type: 'balinomics-fit-result',
+                    mapKey: balinomicsMapKey,
+                    success: fitBaliView()
+                }, '*');
+            }
+        });
+        bounds_group.addLayer(layer_Peta1AkomodasiHotel_1);
+        map.addLayer(layer_Peta1AkomodasiHotel_1);
+        function pop_RESTO_2(feature, layer) {
+            layer.bindPopup('<div class="bio-popup"><strong>Restoran dan rumah makan</strong><div class="bio-popup-sub">Titik fasilitas pada peta tahun 2025</div></div>');
+        }
+        function style_RESTO_2_0() {
+            return {
+                pane: 'pane_RESTO_2',
+                shape: 'square',
+                radius: 0.8,
+                opacity: 1,
+                color: 'rgba(0,0,0,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1,
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(31,120,180,1.0)',
+            }
+        }
+        map.createPane('pane_RESTO_2');
+        map.getPane('pane_RESTO_2').style.zIndex = 402;
+        map.getPane('pane_RESTO_2').style['mix-blend-mode'] = 'normal';
+        var layer_RESTO_2 = new L.geoJson(json_RESTO_2, {
+            attribution: '<a href=""></a>',
+            pane: 'pane_RESTO_2',
+            onEachFeature: pop_RESTO_2,
+            pointToLayer: function (feature, latlng) {
+                var context = {
+                    feature: feature,
+                    variables: {}
+                };
+                return L.shapeMarker(latlng, style_RESTO_2_0(feature));
+            },
+        });
+        bounds_group.addLayer(layer_RESTO_2);
+        map.addLayer(layer_RESTO_2);
+        function pop_HOTEL_NONBINTANG_3(feature, layer) {
+            layer.bindPopup('<div class="bio-popup"><strong>Hotel nonbintang</strong><div class="bio-popup-sub">Titik fasilitas pada peta tahun 2025</div></div>');
+        }
+        function style_HOTEL_NONBINTANG_3_0() {
+            return {
+                pane: 'pane_HOTEL_NONBINTANG_3',
+                shape: 'diamond',
+                radius: 2.4,
+                opacity: 1,
+                color: 'rgba(0,0,0,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1,
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(117,238,15,1.0)',
+            }
+        }
+        map.createPane('pane_HOTEL_NONBINTANG_3');
+        map.getPane('pane_HOTEL_NONBINTANG_3').style.zIndex = 403;
+        map.getPane('pane_HOTEL_NONBINTANG_3').style['mix-blend-mode'] = 'normal';
+        var layer_HOTEL_NONBINTANG_3 = new L.geoJson(json_HOTEL_NONBINTANG_3, {
+            attribution: '<a href=""></a>',
+            pane: 'pane_HOTEL_NONBINTANG_3',
+            onEachFeature: pop_HOTEL_NONBINTANG_3,
+            pointToLayer: function (feature, latlng) {
+                var context = {
+                    feature: feature,
+                    variables: {}
+                };
+                return L.shapeMarker(latlng, style_HOTEL_NONBINTANG_3_0(feature));
+            },
+        });
+        bounds_group.addLayer(layer_HOTEL_NONBINTANG_3);
+        map.addLayer(layer_HOTEL_NONBINTANG_3);
+        function pop_HOTEL_BINTANG_4(feature, layer) {
+            layer.bindPopup('<div class="bio-popup"><strong>Hotel bintang</strong><div class="bio-popup-sub">Titik fasilitas pada peta tahun 2025</div></div>');
+        }
+        function style_HOTEL_BINTANG_4_0() {
+            return {
+                pane: 'pane_HOTEL_BINTANG_4',
+                radius: 2.0,
+                opacity: 1,
+                color: 'rgba(0,0,0,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1,
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(43,234,255,1.0)',
+            }
+        }
+        map.createPane('pane_HOTEL_BINTANG_4');
+        map.getPane('pane_HOTEL_BINTANG_4').style.zIndex = 404;
+        map.getPane('pane_HOTEL_BINTANG_4').style['mix-blend-mode'] = 'normal';
+        var layer_HOTEL_BINTANG_4 = new L.geoJson(json_HOTEL_BINTANG_4, {
+            attribution: '<a href=""></a>',
+            pane: 'pane_HOTEL_BINTANG_4',
+            onEachFeature: pop_HOTEL_BINTANG_4,
+            pointToLayer: function (feature, latlng) {
+                var context = {
+                    feature: feature,
+                    variables: {}
+                };
+                return L.shapeMarker(latlng, style_HOTEL_BINTANG_4_0(feature));
+            },
+        });
+        bounds_group.addLayer(layer_HOTEL_BINTANG_4);
+        map.addLayer(layer_HOTEL_BINTANG_4);
+        var baseMaps = {};
+        L.control.layers(baseMaps, { '<img src="legend/HOTEL_BINTANG_4.png" /> HOTEL_BINTANG': layer_HOTEL_BINTANG_4, '<img src="legend/HOTEL_NONBINTANG_3.png" /> HOTEL_NONBINTANG': layer_HOTEL_NONBINTANG_3, '<img src="legend/RESTO_2.png" /> RESTO': layer_RESTO_2, 'Peta 1 - Akomodasi & Hotel<br /><table><tr><td style="text-align: center;"><img src="legend/Peta1AkomodasiHotel_1_Rendah0.png" /></td><td>Rendah </td></tr><tr><td style="text-align: center;"><img src="legend/Peta1AkomodasiHotel_1_Sedang1.png" /></td><td>Sedang</td></tr><tr><td style="text-align: center;"><img src="legend/Peta1AkomodasiHotel_1_Tinggi2.png" /></td><td>Tinggi</td></tr><tr><td style="text-align: center;"><img src="legend/Peta1AkomodasiHotel_1_SangatTinggi3.png" /></td><td>Sangat Tinggi </td></tr></table>': layer_Peta1AkomodasiHotel_1, "Peta Jalan": overlay_GoogleRoad_0, }, { collapsed: false }).addTo(map);
+        setBounds();
+        var i = 0;
+        layer_Peta1AkomodasiHotel_1.eachLayer(function (layer) {
+            var context = {
+                feature: layer.feature,
+                variables: {}
+            };
+            layer.bindTooltip((layer.feature.properties['WADMKK'] !== null ? String('<div style="color: #000000; font-size: 9pt; font-family: \'MS Shell Dlg 2\', sans-serif;">' + layer.feature.properties['WADMKK']) + '</div>' : ''), { permanent: true, offset: [-0, -16], className: 'css_Peta1AkomodasiHotel_1' });
+            labels.push(layer);
+            totalMarkers += 1;
+            layer.added = true;
+            addLabel(layer, i);
+            i++;
+        });
+        resetLabels([layer_Peta1AkomodasiHotel_1]);
+        map.on("zoomend", function () {
+            resetLabels([layer_Peta1AkomodasiHotel_1]);
+        });
+        map.on("layeradd", function () {
+            resetLabels([layer_Peta1AkomodasiHotel_1]);
+        });
+        map.on("layerremove", function () {
+            resetLabels([layer_Peta1AkomodasiHotel_1]);
+        });
+        map.whenReady(function () {
+            window.setTimeout(function () {
+                fitBaliView();
+                window.parent.postMessage({ type: 'balinomics-map-ready', mapKey: balinomicsMapKey }, '*');
+            }, 0);
+        });
+    </script>
+</body>
+
+</html>

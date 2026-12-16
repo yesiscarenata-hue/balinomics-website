@@ -1,0 +1,57 @@
+
+#map {
+    background-color: #ffffff
+}
+th {
+    text-align: left;
+    vertical-align: top;
+}
+.info {
+    padding: 6px 8px;
+    font: 14px/16px Arial, Helvetica, sans-serif;
+    background: white;
+    background: rgba(255,255,255,0.8);
+    box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    border-radius: 5px;
+}
+.info h2 {
+    margin: 0 0 5px;
+    color: #777;
+}
+.leaflet-container {
+    background: #fff;
+    padding-right: 10px;
+}
+.leaflet-popup-content {
+    width:auto !important;
+    padding-right:10px;
+}
+.leaflet-tooltip {
+    background: none;
+    box-shadow: none;
+    border: none;
+}
+.leaflet-tooltip-left:before, .leaflet-tooltip-right:before {
+    border: 0px;
+}
+.leaflet-tooltip-pane {
+    z-index: 680 !important;
+}
+.leaflet-tooltip-pane .leaflet-tooltip {
+    padding: 3px 6px;
+    background: rgba(255, 255, 255, .96) !important;
+    border: 1px solid rgba(16, 60, 43, .35) !important;
+    border-radius: 4px;
+    box-shadow: 0 2px 8px rgba(13, 35, 24, .28) !important;
+    color: #103c2b !important;
+    pointer-events: none;
+}
+.leaflet-tooltip-pane .leaflet-tooltip > div {
+    color: #103c2b !important;
+    font: 700 12px/1.35 Inter, "Segoe UI", Arial, sans-serif !important;
+    text-shadow: 0 1px 0 #fff;
+    white-space: nowrap;
+}
+.leaflet-tooltip-pane .leaflet-tooltip:before {
+    border: 0 !important;
+}

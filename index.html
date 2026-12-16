@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Balinomics — visualisasi spasial fasilitas pariwisata, PDRB per kapita, dan kemiskinan di Provinsi Bali tahun 2025.">
+  <title>Analisis Spasial Sebaran Fasilitas Pariwisata, PDRB Per Kapita, dan Kemiskinan di Provinsi Bali Tahun 2025
+    Menggunakan Sistem Informasi Geografis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/enhancements.css">
+</head>
+
+<body>
+  <header class="site-header" id="top">
+    <a class="brand" href="#beranda" aria-label="Balinomics beranda"><span class="brand-mark" aria-hidden="true"><img
+          src="assets/logo-balinomics.svg" alt="" width="42" height="42"></span><span>BALINOMICS<small>SPATIAL INSIGHT ·
+          BALI 2025</small></span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Buka navigasi">☰</button>
+    <nav class="nav" id="nav">
+      <a href="#beranda" class="active">Beranda</a><a href="#latar-belakang">Latar Belakang</a><a
+        href="#peta">Peta</a><a href="#analisis">Analisis</a><a href="#data">Data</a><a
+        href="#metodologi">Metodologi</a><a href="#referensi">Referensi</a><a href="#tim">Tim</a><a href="#kontak">Kontak</a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Aktifkan mode gelap" aria-pressed="false"
+      title="Aktifkan mode gelap"><span aria-hidden="true">☾</span></button>
+  </header>
+
+  <aside class="map-dock" aria-label="Navigasi cepat peta">
+    <details>
+      <summary><span aria-hidden="true">⌖</span> Jelajahi Peta</summary>
+      <nav class="map-dock-links" aria-label="Pilih peta tematik">
+        <a href="#peta" data-map-target="peta1"><span>01</span> Fasilitas</a>
+        <a href="#peta" data-map-target="peta2"><span>02</span> PDRB per Kapita</a>
+        <a href="#peta" data-map-target="peta3"><span>03</span> Kemiskinan</a>
+      </nav>
+    </details>
+  </aside>
+
+  <main>
+    <section class="hero" id="beranda">
+      <div class="hero-shade"></div>
+      <div class="hero-content">
+        <div class="eyebrow light"><span></span> SISTEM INFORMASI GEOGRAFIS · PROVINSI BALI</div>
+        <h1>Analisis Spasial Sebaran Fasilitas Pariwisata, PDRB Per Kapita, dan Kemiskinan di Provinsi Bali Tahun 2025
+          Menggunakan Sistem Informasi Geografis</h1>
+        <p class="hero-lead">Menelusuri sebaran fasilitas pariwisata dan keterkaitannya dengan kondisi ekonomi serta
+          kesejahteraan masyarakat di sembilan kabupaten/kota.</p>
+        <div class="hero-actions"><a class="btn btn-gold" href="#peta">Jelajahi Peta <span>↗</span></a><a
+            class="text-link light-link" href="#latar-belakang">Tentang penelitian <span>↓</span></a></div>
+      </div>
+      <div class="hero-bottom"><span>01 / 09 KABUPATEN & KOTA</span><span>DATA TAHUN 2025</span></div>
+    </section>
+
+    <section class="intro-strip">
+      <div><span class="strip-label">FOKUS KAJIAN</span><strong>Pariwisata</strong></div>
+      <div><span class="strip-label">INDIKATOR EKONOMI</span><strong>PDRB per Kapita</strong></div>
+      <div><span class="strip-label">INDIKATOR SOSIAL</span><strong>Kemiskinan</strong></div>
+    </section>
+
+    <section class="map-quick-access" id="peta-cepat">
+      <div class="quick-map-visual" aria-hidden="true">
+        <svg class="map-preview-illustration" viewBox="0 0 420 280" focusable="false">
+          <defs>
+            <linearGradient id="previewLand" x1="0" x2="1" y1="0" y2="1">
+              <stop offset="0" stop-color="#b9d8bd" />
+              <stop offset="1" stop-color="#76a982" />
+            </linearGradient>
+            <filter id="previewShadow" x="-20%" y="-20%" width="140%" height="150%">
+              <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#174d36" flood-opacity=".12" />
+            </filter>
+          </defs>
+          <rect x="34" y="24" width="352" height="222" rx="18" fill="#fff" filter="url(#previewShadow)" />
+          <path d="M53 51h314" stroke="#e4ece4" stroke-width="1" />
+          <circle cx="69" cy="38" r="3" fill="#d78b79" />
+          <circle cx="80" cy="38" r="3" fill="#e5c987" />
+          <circle cx="91" cy="38" r="3" fill="#79aa84" />
+          <text x="108" y="42" fill="#587363" font-size="8" font-family="Inter,Arial,sans-serif"
+            font-weight="700" letter-spacing="1.2">BALI · PETA TEMATIK</text>
+          <rect x="51" y="62" width="245" height="164" rx="10" fill="#edf4eb" />
+          <path d="M51 92h245M51 127h245M51 162h245M51 197h245M100 62v164M150 62v164M200 62v164M250 62v164"
+            stroke="#dce8da" stroke-width="1" />
+          <path d="M67 143c15-7 24-19 40-17 12 2 17 10 30 7 14-3 23-15 37-13 12 2 18 12 29 9 12-4 19-14 32-10 11 3 17 13 29 12 8-1 15-6 23-3l1 10c-9 3-15 10-24 13-13 5-23-1-34 3-12 4-22 12-36 9-12-2-17-10-29-8-13 2-22 11-36 7-13-3-19-12-32-9-10 2-18 9-29 5l-8-6Z"
+            fill="url(#previewLand)" stroke="#4e8660" stroke-width="1.5" />
+          <path d="M105 128l2 31m33-27 1 39m37-51 1 39m35-30 2 39m36-24 1 28"
+            stroke="#e7f1e5" stroke-width="1.5" opacity=".9" />
+          <circle cx="182" cy="132" r="6" fill="#d0a34e" stroke="#fff" stroke-width="2" />
+          <circle cx="230" cy="151" r="5" fill="#d0a34e" stroke="#fff" stroke-width="2" />
+          <circle cx="124" cy="151" r="4" fill="#d0a34e" stroke="#fff" stroke-width="2" />
+          <rect x="307" y="62" width="60" height="164" rx="10" fill="#f7faf6" />
+          <text x="318" y="82" fill="#174d36" font-size="8" font-family="Inter,Arial,sans-serif"
+            font-weight="700">INDIKATOR</text>
+          <circle cx="319" cy="102" r="4" fill="#28714d" />
+          <text x="329" y="105" fill="#687c6e" font-size="7" font-family="Inter,Arial,sans-serif">Fasilitas</text>
+          <circle cx="319" cy="123" r="4" fill="#87b98d" />
+          <text x="329" y="126" fill="#687c6e" font-size="7" font-family="Inter,Arial,sans-serif">PDRB</text>
+          <circle cx="319" cy="144" r="4" fill="#c59c50" />
+          <text x="329" y="147" fill="#687c6e" font-size="7" font-family="Inter,Arial,sans-serif">Sosial</text>
+          <path d="M317 166h39" stroke="#e1e9e1" />
+          <rect x="317" y="178" width="39" height="6" rx="3" fill="#dce8da" />
+          <rect x="317" y="178" width="26" height="6" rx="3" fill="#28714d" />
+          <rect x="317" y="192" width="39" height="6" rx="3" fill="#dce8da" />
+          <rect x="317" y="192" width="32" height="6" rx="3" fill="#87b98d" />
+        </svg>
+        <div class="quick-map-stamp"><strong>BALI</strong><span>9 KABUPATEN / KOTA</span></div>
+      </div>
+      <div class="quick-map-content">
+        <div class="eyebrow"><span></span> JELAJAHI DATA SPASIAL</div>
+        <h2>Eksplorasi Peta Tematik</h2>
+        <p>Pilih indikator untuk menelusuri persebaran fasilitas, PDRB per kapita, dan kemiskinan di seluruh kabupaten/kota Bali.</p>
+        <div class="quick-map-grid">
+          <a class="quick-map-card card shadow-sm" href="#peta" data-map-target="peta1">
+            <span class="quick-map-number">01</span><span class="quick-map-symbol" aria-hidden="true">⌖</span>
+            <strong>Fasilitas Pariwisata</strong><span>Hotel dan restoran</span><span class="quick-map-arrow">↗</span>
+          </a>
+          <a class="quick-map-card card shadow-sm" href="#peta" data-map-target="peta2">
+            <span class="quick-map-number">02</span><span class="quick-map-symbol" aria-hidden="true">↗</span>
+            <strong>PDRB per Kapita</strong><span>Harga berlaku · 2025</span><span class="quick-map-arrow">↗</span>
+          </a>
+          <a class="quick-map-card card shadow-sm" href="#peta" data-map-target="peta3">
+            <span class="quick-map-number">03</span><span class="quick-map-symbol" aria-hidden="true">◎</span>
+            <strong>Kemiskinan</strong><span>Persentase penduduk</span><span class="quick-map-arrow">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="latar-belakang">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow"><span></span> KONTEKS PENELITIAN</div>
+          <h2>Latar Belakang</h2>
+        </div>
+        <p>Melihat hubungan antara aktivitas pariwisata, ekonomi wilayah, dan kesejahteraan masyarakat secara keruangan.
+        </p>
+      </div>
+      <div class="prose two-col">
+        <p>Pariwisata menjadi tulang punggung ekonomi Bali yang didominasi sektor tersier, termasuk perdagangan, hotel,
+          dan restoran (Soritua, 2015 <a class="citation" href="#ref-1">[1]</a>). Studi panel kabupaten/kota periode
+          2010–2022 juga menemukan hubungan negatif dan signifikan antara PDRB sektor pariwisata dan kemiskinan
+          (Zulfa &amp; Prastowo, 2024 <a class="citation" href="#ref-2">[2]</a>).</p>
+        <p>Manfaat pariwisata belum merata. Pada 2015–2017, akomodasi dan makan minum menjadi sektor basis di Badung
+          dan Denpasar; Gianyar setara dengan tingkat provinsi, sementara tujuh kabupaten lain relatif tertinggal
+          (Yuendini dkk., 2019 <a class="citation" href="#ref-7">[7]</a>).</p>
+        <p>PDRB per kapita menggambarkan nilai tambah rata-rata per penduduk, sedangkan kemiskinan menunjukkan bagian
+          masyarakat yang belum menikmati hasil pembangunan. Rekap data 2025 mencatat PDRB tertinggi di Badung
+          (Rp142,34 juta) dan terendah di Bangli (Rp34,79 juta); kemiskinan tertinggi di Karang Asem (6,40%) dan
+          terendah di Badung (1,90%). Penelitian sebelumnya memanfaatkan SIG untuk memetakan fasilitas pariwisata
+          daerah (Melo dkk., 2025 <a class="citation" href="#ref-14">[14]</a>); penelitian ini mengkaji sebaran
+          fasilitas bersama kedua indikator tersebut.</p>
+      </div>
+    </section>
+
+    <section class="map-section" id="peta">
+      <div class="section-head inverse">
+        <div>
+          <div class="eyebrow light"><span></span> EKSPLORASI SPASIAL</div>
+          <h2>Peta Tematik Bali</h2>
+        </div>
+        <p>Pilih indikator untuk melihat pola persebaran dan perbedaan antarwilayah.</p>
+      </div>
+      <div class="map-tabs" role="tablist" aria-label="Pilih peta">
+        <button class="map-tab active" data-map="peta1" role="tab" aria-selected="true"><span>01</span> Fasilitas
+          Pariwisata</button>
+        <button class="map-tab" data-map="peta2" role="tab" aria-selected="false"><span>02</span> PDRB per
+          Kapita</button>
+        <button class="map-tab" data-map="peta3" role="tab" aria-selected="false"><span>03</span> Kemiskinan</button>
+      </div>
+      <div class="map-caption">
+        <div><strong id="mapTitle">Sebaran Fasilitas Pariwisata</strong><span id="mapDesc">Hotel bintang, hotel
+            nonbintang, serta restoran dan rumah makan.</span>            </div><span class="map-year badge rounded-pill bg-success-subtle text-success-emphasis">TAHUN 2025</span>
+        <button class="btn btn-sm btn-outline-light map-fit-button d-flex align-items-center gap-2" id="fitMapScale"
+              type="button" aria-label="Atur ulang tampilan peta ke seluruh wilayah Bali">
+          <span aria-hidden="true">⌖</span> Fit to Bali
+        </button>
+      </div>
+      <span class="visually-hidden" id="mapFitStatus" aria-live="polite"></span>
+      <div class="map-frame-wrap"><iframe id="mapFrame" title="Peta fasilitas pariwisata Provinsi Bali"
+          src="maps/peta1/index.html" loading="lazy"></iframe></div>
+      <p class="map-help">Klik wilayah pada peta untuk melihat ringkasan data. Gunakan kontrol peta untuk memperbesar
+        atau memperkecil tampilan.</p>
+    </section>
+
+    <section class="section" id="analisis">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow"><span></span> TEMUAN DATA</div>
+          <h2>Ringkasan Indikator Bali 2025</h2>
+        </div>
+        <p>Ringkasan indikator dari rekap data kabupaten/kota tahun 2025.</p>
+      </div>
+      <div class="stats-grid">
+        <article class="stat-card"><span class="stat-kicker">PDRB PER KAPITA TERTINGGI</span><strong>Rp142,34<span>
+              juta</span></strong><b>Badung</b><small>Atas dasar harga berlaku</small></article>
+        <article class="stat-card"><span class="stat-kicker">PDRB PER KAPITA TERENDAH</span><strong>Rp34,79<span>
+              juta</span></strong><b>Bangli</b><small>Atas dasar harga berlaku</small></article>
+        <article class="stat-card"><span class="stat-kicker">KEMISKINAN
+            TERTINGGI</span><strong>6,40<span>%</span></strong><b>Karang Asem</b><small>Persentase penduduk
+            miskin</small></article>
+        <article class="stat-card"><span class="stat-kicker">KEMISKINAN
+            TERENDAH</span><strong>1,90<span>%</span></strong><b>Badung</b><small>Persentase penduduk miskin</small>
+        </article>
+      </div>
+      <div class="analysis-dashboard">
+        <div class="analysis-dashboard-heading">
+          <div class="placeholder-icon" aria-hidden="true">↗</div>
+          <div>
+            <h3>Scatter Plot &amp; Analisis Kuadran</h3>
+            <p>Setiap titik mewakili satu kabupaten/kota. Garis median membagi observasi menjadi empat kelompok
+              relatif terhadap median masing-masing variabel.</p>
+          </div>
+        </div>
+        <div class="quadrant-legend" aria-label="Legenda kuadran">
+          <span><i class="quadrant-dot q1"></i>Kuadran I · tinggi–tinggi</span>
+          <span><i class="quadrant-dot q2"></i>Kuadran II · rendah–tinggi</span>
+          <span><i class="quadrant-dot q3"></i>Kuadran III · rendah–rendah</span>
+          <span><i class="quadrant-dot q4"></i>Kuadran IV · tinggi–rendah</span>
+        </div>
+        <div class="quadrant-chart-grid">
+          <article class="quadrant-chart-card" data-analysis="restaurants-pdrb">
+            <div class="quadrant-chart-heading">
+              <span class="chart-index">01</span>
+              <div>
+                <h3>Jumlah Restoran/Rumah Makan vs PDRB per Kapita</h3>
+                <p>Perbandingan fasilitas makan dan nilai tambah rata-rata wilayah.</p>
+              </div>
+            </div>
+            <div class="quadrant-chart-frame">
+              <canvas id="scatterRestaurantsPdrb" role="img"
+                aria-label="Scatter plot jumlah restoran dan rumah makan terhadap PDRB per kapita"></canvas>
+            </div>
+            <div class="quadrant-summary" id="summaryRestaurantsPdrb"></div>
+            <p class="quadrant-interpretation" id="interpretationRestaurantsPdrb"></p>
+          </article>
+          <article class="quadrant-chart-card" data-analysis="pdrb-poverty">
+            <div class="quadrant-chart-heading">
+              <span class="chart-index">02</span>
+              <div>
+                <h3>PDRB per Kapita vs Persentase Penduduk Miskin</h3>
+                <p>Perbandingan kondisi ekonomi rata-rata dan tingkat kemiskinan.</p>
+              </div>
+            </div>
+            <div class="quadrant-chart-frame">
+              <canvas id="scatterPdrbPoverty" role="img"
+                aria-label="Scatter plot PDRB per kapita terhadap persentase penduduk miskin"></canvas>
+            </div>
+            <div class="quadrant-summary" id="summaryPdrbPoverty"></div>
+            <p class="quadrant-interpretation" id="interpretationPdrbPoverty"></p>
+          </article>
+          <article class="quadrant-chart-card" data-analysis="restaurants-poverty">
+            <div class="quadrant-chart-heading">
+              <span class="chart-index">03</span>
+              <div>
+                <h3>Jumlah Restoran/Rumah Makan vs Persentase Penduduk Miskin</h3>
+                <p>Perbandingan fasilitas makan dan proporsi penduduk miskin.</p>
+              </div>
+            </div>
+            <div class="quadrant-chart-frame">
+              <canvas id="scatterRestaurantsPoverty" role="img"
+                aria-label="Scatter plot jumlah restoran dan rumah makan terhadap persentase penduduk miskin"></canvas>
+            </div>
+            <div class="quadrant-summary" id="summaryRestaurantsPoverty"></div>
+            <p class="quadrant-interpretation" id="interpretationRestaurantsPoverty"></p>
+          </article>
+        </div>
+        <p class="combined-chart-note">Median, klasifikasi kuadran, dan korelasi Spearman dihitung dari observasi
+          lengkap untuk setiap pasangan variabel. Nilai restoran Tabanan tetap NA dan dikecualikan hanya dari grafik
+          yang melibatkan jumlah restoran (N=8); grafik PDRB dan kemiskinan menggunakan 9 wilayah. Nilai signifikansi
+          tidak ditampilkan karena uji p-value tidak dihitung. Analisis bersifat deskriptif dan tidak menyatakan
+          hubungan sebab-akibat <a class="citation" href="#ref-19">[19]</a>
+          <a class="citation" href="#ref-20">[20]</a>.
+          <strong>Sumber: Badan Pusat Statistik (BPS) Provinsi Bali, 2025</strong>
+          <a class="citation" href="#ref-10">[10]</a>, <a class="citation" href="#ref-11">[11]</a>,
+          <a class="citation" href="#ref-16">[16]</a>, <a class="citation" href="#ref-17">[17]</a>.</p>
+      </div>
+    </section>
+
+    <section class="section soft" id="data">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow"><span></span> DATA PENELITIAN</div>
+          <h2>Variabel yang Digunakan</h2>
+        </div>
+        <p>Data sekunder tahun 2025 yang disusun pada tingkat kabupaten/kota.</p>
+      </div>
+      <div class="data-cards">
+        <article class="data-variable">
+          <div class="data-number">01</div>
+          <h3>Restoran &amp; rumah makan</h3>
+          <p>Jumlah restoran dan rumah makan pada setiap kabupaten/kota.</p><small>Satuan: unit fasilitas</small>
+        </article>
+        <article class="data-variable">
+          <div class="data-number">02</div>
+          <h3>PDRB per Kapita</h3>
+          <p>Produk Domestik Regional Bruto per penduduk, atas dasar harga berlaku.</p><small>Satuan: juta rupiah
+            per kapita</small>
+        </article>
+        <article class="data-variable">
+          <div class="data-number">03</div>
+          <h3>Kemiskinan</h3>
+          <p>Persentase penduduk yang berada di bawah garis kemiskinan pada masing-masing wilayah.</p><small>Satuan:
+            persen (%)</small>
+        </article>
+      </div>
+      <div class="data-source">
+        <span class="source-mark" aria-hidden="true">i</span>
+        <p><strong>Sumber data:</strong> Badan Pusat Statistik (BPS) Provinsi Bali — <a href="https://bali.bps.go.id"
+            target="_blank" rel="noopener noreferrer">bali.bps.go.id</a>. Data tahun
+          2025 disajikan dari rekap dataset proyek dengan rujukan Badan Pusat Statistik (BPS) Provinsi Bali
+          (<a href="https://bali.bps.go.id" target="_blank" rel="noopener noreferrer">bali.bps.go.id</a>).
+          Judul publikasi/tabel rinci perlu dicocokkan dengan dokumen sumber sebelum publikasi.</p>
+      </div>
+      <div class="chart-grid" aria-label="Grafik perbandingan data tahun 2025">
+        <article class="chart-card">
+          <div class="chart-heading"><span>01</span>
+            <div>
+              <h3>Restoran &amp; rumah makan</h3>
+              <p>Jumlah fasilitas · unit</p>
+            </div>
+          </div>
+          <div class="bar-chart" id="restaurantsChart"
+            aria-label="Grafik jumlah restoran dan rumah makan per kabupaten/kota"></div>
+        </article>
+        <article class="chart-card">
+          <div class="chart-heading"><span>02</span>
+            <div>
+              <h3>PDRB per kapita</h3>
+              <p>Atas dasar harga berlaku · juta rupiah</p>
+            </div>
+          </div>
+          <div class="bar-chart" id="pdrbChart" aria-label="Grafik PDRB per kapita per kabupaten/kota"></div>
+        </article>
+        <article class="chart-card">
+          <div class="chart-heading"><span>03</span>
+            <div>
+              <h3>Persentase penduduk miskin</h3>
+              <p>Persentase penduduk · %</p>
+            </div>
+          </div>
+          <div class="bar-chart" id="povertyChart" aria-label="Grafik persentase penduduk miskin per kabupaten/kota">
+          </div>
+        </article>
+      </div>
+      <div class="table-wrap data-table-wrap" id="dataTablePanel">
+        <div class="table-title">
+          <div class="table-heading-copy">
+            <div><span class="eyebrow"><span></span> PERBANDINGAN WILAYAH · 2025</div>
+            <h3>Data kabupaten/kota</h3>
+          </div>
+          <button class="btn btn-dark print-button print-hide" id="printData" type="button"><span
+              aria-hidden="true">⎙</span>
+            Cetak data</button>
+        </div>
+        <div class="print-report-header">
+          <h1>Laporan Data Perbandingan Kabupaten/Kota Provinsi Bali</h1>
+          <p>Fasilitas pariwisata, PDRB per kapita, dan kemiskinan · Tahun data 2025</p>
+        </div>
+        <div class="table-scroll">
+          <table id="summaryTable">
+            <thead>
+              <tr>
+                <th>Kabupaten/Kota</th>
+                <th>PDRB per kapita<br>(juta rupiah)</th>
+                <th>Penduduk miskin<br>(%)</th>
+                <th>Hotel bintang<br>(unit)</th>
+                <th>Hotel nonbintang<br>(unit)</th>
+                <th>Restoran &amp; rumah makan<br>(unit)</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="print-source">
+          <strong>Sumber:</strong> Badan Pusat Statistik (BPS) Provinsi Bali, <a
+            href="https://bali.bps.go.id">bali.bps.go.id</a>.
+          Dataset proyek merujuk pada publikasi atau tabel statistik BPS Provinsi Bali tahun 2025 yang relevan.
+          Nilai restoran Tabanan belum tersedia/terverifikasi pada dataset proyek.
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="metodologi">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow"><span></span> ALUR PENELITIAN</div>
+          <h2>Metodologi</h2>
+        </div>
+        <p>Pendekatan kuantitatif deskriptif dengan analisis spasial dan korelasi nonparametrik.</p>
+      </div>
+      <div class="method-grid">
+        <article><span>01</span>
+          <h3>Pengumpulan Data</h3>
+          <p>Menghimpun data fasilitas pariwisata, PDRB per kapita, kemiskinan, dan batas administrasi Bali tahun 2025.
+          </p>
+        </article>
+        <article><span>02</span>
+          <h3>Pembersihan Data</h3>
+          <p>Menyamakan penamaan kabupaten/kota, memeriksa kelengkapan, dan menyiapkan tabel atribut.</p>
+        </article>
+        <article><span>03</span>
+          <h3>Pengolahan SIG</h3>
+          <p>Melakukan join data statistik ke batas administrasi dan menyusun tiga peta tematik menggunakan QGIS
+            <a class="citation" href="#ref-18">[18]</a>.</p>
+        </article>
+        <article><span>04</span>
+          <h3>Analisis Deskriptif</h3>
+          <p>Membandingkan variasi fasilitas, PDRB per kapita, dan persentase penduduk miskin antarwilayah.</p>
+        </article>
+        <article><span>05</span>
+          <h3>Uji Korelasi</h3>
+          <p>Menguji hubungan menggunakan korelasi Spearman antara fasilitas pariwisata, PDRB per kapita, dan
+            kemiskinan, dengan interpretasi koefisien korelasi secara hati-hati
+            <a class="citation" href="#ref-19">[19]</a> <a class="citation" href="#ref-20">[20]</a>.</p>
+        </article>
+        <article><span>06</span>
+          <h3>Interpretasi</h3>
+          <p>Menyajikan hasil dalam bentuk peta, tabel, grafik, dan uraian dengan tidak menyimpulkan sebab-akibat.</p>
+        </article>
+      </div>
+      <div class="method-note"><strong>Catatan metode</strong>
+        <p>Unit analisis terdiri dari sembilan kabupaten/kota. Dengan jumlah pengamatan yang terbatas, hasil korelasi
+          ditafsirkan sebagai temuan eksploratif dan bukan bukti hubungan kausal.</p>
+      </div>
+    </section>
+
+    <section class="section soft" id="referensi">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow"><span></span> SUMBER RUJUKAN</div>
+          <h2>Referensi</h2>
+        </div>
+        <p>Daftar pustaka penelitian, disusun sesuai urutan referensi yang diberikan.</p>
+      </div>
+      <ol class="references reference-list">
+        <li id="ref-1"><span class="reference-number">[1]</span><p>Soritua Y. (2015). Analysis of the Role of Tourism Sector to be the Main Income in the Region (A Comparation Study in the Tourism Sector in Bali Province). <em>Referensi: Jurnal Ilmu Manajemen dan Akuntansi</em>. 3(2): 1-7. <a href="https://jurnal.unitri.ac.id/index.php/refrensi/article/viewFile/506/493" target="_blank" rel="noopener noreferrer">https://jurnal.unitri.ac.id/index.php/refrensi/article/viewFile/506/493</a></p></li>
+        <li id="ref-2"><span class="reference-number">[2]</span><p>Zulfa RN, Prastowo P. (2024). Analisis pengaruh PDRB sektor pariwisata dan pendidikan terhadap kemiskinan di Provinsi Bali. <em>Jurnal Kebijakan Ekonomi dan Keuangan</em>. 3(1): 16-23. <a href="https://doi.org/10.20885/JKEK.vol3.iss1.art3" target="_blank" rel="noopener noreferrer">doi:10.20885/JKEK.vol3.iss1.art3</a></p></li>
+        <li id="ref-3"><span class="reference-number">[3]</span><p>Widiastuti NK. (2013). Pengaruh sektor pariwisata terhadap kinerja keuangan daerah dan kesejahteraan masyarakat kabupaten/kota di Provinsi Bali. <em>E-Jurnal Ekonomi dan Bisnis Universitas Udayana</em>. 2(5): 292-311. <a href="https://ojs.unud.ac.id/index.php/EEB/article/view/5217" target="_blank" rel="noopener noreferrer">https://ojs.unud.ac.id/index.php/EEB/article/view/5217</a></p></li>
+        <li id="ref-4"><span class="reference-number">[4]</span><p>Croes R. (2014). The role of tourism in poverty reduction: an empirical assessment. <em>Tourism Economics</em>. 20(2): 207-226. <a href="https://doi.org/10.5367/te.2013.0275" target="_blank" rel="noopener noreferrer">doi:10.5367/te.2013.0275</a></p></li>
+        <li id="ref-5"><span class="reference-number">[5]</span><p>Bentzen J, Ngo TTT. (2021). The tourism–poverty nexus: does tourism spending influence poverty rates? Empirical evidence from regional Vietnamese data. <em>Journal of Poverty</em>. <a href="https://doi.org/10.1080/10875549.2021.2010870" target="_blank" rel="noopener noreferrer">doi:10.1080/10875549.2021.2010870</a></p></li>
+        <li id="ref-6"><span class="reference-number">[6]</span><p>Mahadevan R, Amir H, Nugroho A. (2017). Regional impacts of tourism-led growth on poverty and income inequality: a dynamic general equilibrium analysis for Indonesia. <em>Tourism Economics</em>. 23(3): 614-631. <a href="https://doi.org/10.5367/te.2015.0534" target="_blank" rel="noopener noreferrer">doi:10.5367/te.2015.0534</a></p></li>
+        <li id="ref-7"><span class="reference-number">[7]</span><p>Yuendini EP, Rachmi IN, Puspitasari NNA, Harini R, Alfana MAF. (2019). Analisis Potensi Ekonomi Sektor Pertanian dan Sektor Pariwisata di Provinsi Bali Menggunakan Teknik Analisis Regional. <em>Jurnal Geografi</em>. 16(2): 128-136. <a href="https://doi.org/10.15294/jg.v16i2.20831" target="_blank" rel="noopener noreferrer">doi:10.15294/jg.v16i2.20831</a></p></li>
+        <li id="ref-8"><span class="reference-number">[8]</span><p>Sulistya IE. (2025). Penentuan Pusat Pertumbuhan Ekonomi dan Analisis Interaksi Spasial Antarwilayah di Provinsi Daerah Istimewa Yogyakarta. <em>Jurnal Dinamika Ekonomi Pembangunan (JDEP)</em>. 8(1). <a href="https://doi.org/10.33005/jdep.v8i1.712" target="_blank" rel="noopener noreferrer">doi:10.33005/jdep.v8i1.712</a></p></li>
+        <li id="ref-9"><span class="reference-number">[9]</span><p>Nugroho A, Verikios G, Pham T, Su JJ. (2025). The distributional and spillover impacts of tourism across regions: the case of Indonesia. <em>Tourism Economics</em>. 31(4): 611-630. <a href="https://econpapers.repec.org/RePEc:sae:toueco:v:31:y:2025:i:4:p:611-630" target="_blank" rel="noopener noreferrer">https://econpapers.repec.org/RePEc:sae:toueco:v:31:y:2025:i:4:p:611-630</a></p></li>
+        <li id="ref-10"><span class="reference-number">[10]</span><p>Badan Pusat Statistik Provinsi Bali. (2025). <em>PDRB Perkapita Atas Dasar Harga Berlaku Kabupaten/Kota di Provinsi Bali (Ribu Rupiah)</em> [Tabel statistik]. Denpasar: BPS Provinsi Bali. <a href="https://bali.bps.go.id" target="_blank" rel="noopener noreferrer">https://bali.bps.go.id</a></p></li>
+        <li id="ref-11"><span class="reference-number">[11]</span><p>Badan Pusat Statistik. (2025). <em>Persentase Penduduk Miskin (P0) Menurut Kabupaten/Kota</em> [Tabel statistik]. Jakarta: BPS. <a href="https://www.bps.go.id/id/statistics-table/2/NjIxIzI=/persentase-penduduk-miskin-p0-menurut-kabupaten-kota.html" target="_blank" rel="noopener noreferrer">https://www.bps.go.id/id/statistics-table/2/NjIxIzI=/persentase-penduduk-miskin-p0-menurut-kabupaten-kota.html</a></p></li>
+        <li id="ref-12"><span class="reference-number">[12]</span><p>Widiarsana MT. (2022). Pengaruh pertumbuhan penduduk, pendapatan perkapita, dan pendidikan terhadap tingkat kemiskinan di kabupaten/kota Provinsi Bali. <em>E-Jurnal Ekonomi Pembangunan Universitas Udayana</em>. 11(5): 1973-1999. <a href="https://ojs.unud.ac.id/index.php/eep/article/view/73957" target="_blank" rel="noopener noreferrer">https://ojs.unud.ac.id/index.php/eep/article/view/73957</a></p></li>
+        <li id="ref-13"><span class="reference-number">[13]</span><p>Aristina I, Budhi MKS, Wirathi IGAP, Darsana IB. (2017). Pengaruh tingkat pendidikan, pengangguran dan pertumbuhan ekonomi terhadap kemiskinan di Provinsi Bali. <em>E-Jurnal Ekonomi Pembangunan Universitas Udayana</em>. 6(5): 677-704. <a href="https://ojs.unud.ac.id/index.php/eep/article/download/28389/18403/" target="_blank" rel="noopener noreferrer">https://ojs.unud.ac.id/index.php/eep/article/download/28389/18403/</a></p></li>
+        <li id="ref-14"><span class="reference-number">[14]</span><p>Melo RH, Sabihi A, Pambudi MR, Rusiyah. (2025). Pemetaan Fasilitas Pendukung Objek Wisata di Kabupaten Gorontalo Berbasis Sistem Informasi Geografis. <em>Geosfera: Jurnal Penelitian Geografi</em>. 4(1): 70-76. <a href="https://doi.org/10.37905/geojpg.v4i1.31499" target="_blank" rel="noopener noreferrer">doi:10.37905/geojpg.v4i1.31499</a></p></li>
+        <li id="ref-15"><span class="reference-number">[15]</span><p>Jepril J, Melo RH, Pambudi MR, Asrul A. (2025). Kajian Geospasial Untuk Pengembangan Fasilitas Pendukung Destinasi Wisata Di Gorontalo: Literatur Review. <em>Jurnal Riset dan Pengabdian Interdisipliner</em>. 2(2): 362-368. <a href="https://doi.org/10.37905/jrpi.v2i2.31498" target="_blank" rel="noopener noreferrer">doi:10.37905/jrpi.v2i2.31498</a></p></li>
+        <li id="ref-16"><span class="reference-number">[16]</span><p>Badan Pusat Statistik Provinsi Bali. (2025). <em>Jumlah Akomodasi, Kamar, dan Tempat Tidur yang Tersedia pada Hotel Bintang Menurut Kabupaten/Kota di Provinsi Bali</em> [Tabel statistik]. Denpasar: BPS Provinsi Bali. <a href="https://bali.bps.go.id" target="_blank" rel="noopener noreferrer">https://bali.bps.go.id</a></p></li>
+        <li id="ref-17"><span class="reference-number">[17]</span><p>Badan Pusat Statistik Provinsi Bali. (2025). <em>Jumlah Restoran dan Rumah Makan Dirinci Menurut Kabupaten/Kota di Bali</em> [Tabel statistik]. Denpasar: BPS Provinsi Bali. <a href="https://bali.bps.go.id" target="_blank" rel="noopener noreferrer">https://bali.bps.go.id</a></p></li>
+        <li id="ref-18"><span class="reference-number">[18]</span><p>QGIS Development Team. <em>QGIS Geographic Information System</em>. Open Source Geospatial Foundation Project. <a href="https://qgis.org" target="_blank" rel="noopener noreferrer">https://qgis.org</a></p></li>
+        <li id="ref-19"><span class="reference-number">[19]</span><p>Mukaka MM. (2012). A guide to appropriate use of correlation coefficient in medical research. <em>Malawi Medical Journal</em>. 24(3): 69-71. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3576830" target="_blank" rel="noopener noreferrer">https://pmc.ncbi.nlm.nih.gov/articles/PMC3576830</a></p></li>
+        <li id="ref-20"><span class="reference-number">[20]</span><p>Schober P, Boer C, Schwarte LA. (2018). Correlation Coefficients: Appropriate Use and Interpretation. <em>Anesthesia &amp; Analgesia</em>. 126(5): 1763-1768. <a href="https://doi.org/10.1213/ANE.0000000000002864" target="_blank" rel="noopener noreferrer">doi:10.1213/ANE.0000000000002864</a></p></li>
+      </ol>
+    </section>
+
+    <section class="team-section" id="tim">
+      <div class="section-head inverse">
+        <div>
+          <div class="eyebrow light"><span></span> PENYUSUN</div>
+          <h2>Tim Penelitian</h2>
+        </div>
+        <p>Informasi penyusun dan dosen pengampu.</p>
+      </div>
+      <div class="team-card">
+        <div class="avatar">YR</div>
+        <div><span class="team-role">PENELITI</span>
+          <h3>Yesisca Beatrix Renata</h3>
+          <p>NIM 24670144</p>
+        </div>
+      </div>
+      <div class="lecturer"><span>DOSEN PENGAMPU</span><strong>Bambang Agus Herlambang, S.Kom., M.Kom.</strong></div>
+      <div class="university">UNIVERSITAS PGRI SEMARANG</div>
+    </section>
+
+    <section class="contact-section" id="kontak">
+      <div>
+        <div class="eyebrow"><span></span> INFORMASI</div>
+        <h2>Tentang Balinomics</h2>
+        <p>Balinomics merupakan media visualisasi hasil penelitian Sistem Informasi Geografis mengenai fasilitas
+          pariwisata, PDRB per kapita, dan kemiskinan di Provinsi Bali tahun 2025.</p>
+      </div>
+      <a class="btn btn-dark" href="#top">Kembali ke atas ↑</a>
+    </section>
+  </main>
+  <footer><a class="brand footer-brand" href="#beranda" aria-label="Balinomics beranda"><span class="brand-mark"
+        aria-hidden="true"><img src="assets/logo-balinomics.svg" alt="" width="30"
+          height="30"></span><span>BALINOMICS<small>SPATIAL
+          INSIGHT · BALI 2025</small></span></a><span>© 2026 Balinomics · Universitas PGRI Semarang</span></footer>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+
+</html>
